@@ -1,0 +1,41 @@
+student:
+  model_name: "distilbert-base-uncased"
+  max_seq_length: 128
+  batch_size: 16
+  learning_rate: 2.0e-5
+  num_epochs: 3
+  confidence_threshold: 0.75  # τ in the paper
+  dropout_rate: 0.1
+  warmup_steps: 500
+  weight_decay: 0.01
+  
+teacher:
+  model_name: "gpt-4"
+  temperature: 0.3
+  max_tokens: 1024
+  num_paraphrases: 5  # k in the paper
+  confidence_threshold: 0.8
+  top_p: 0.9
+  frequency_penalty: 0.0
+  presence_penalty: 0.0
+  
+quality_control:
+  semantic_similarity_threshold: 0.7
+  use_sentence_bert: true
+  sentence_bert_model: "all-MiniLM-L6-v2"
+  min_confidence_for_training: 0.6
+  max_paraphrase_similarity: 0.95  # Avoid near-duplicates
+  
+training:
+  buffer_batch_size: 50  # BATCH_SIZE in Algorithm 1
+  experience_replay_ratio: 0.3  # 30% historical data
+  max_buffer_size: 1000
+  validation_split: 0.2
+  early_stopping_patience: 3
+  save_best_model: true
+  
+inference:
+  batch_size: 32
+  max_length: 128
+  use_gpu: true
+  num_workers: 4

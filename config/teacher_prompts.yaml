@@ -1,0 +1,106 @@
+classification_prompt: |
+  You are an expert intent classifier for a dialogue system.
+  
+  Task: Classify the user's intent based on the utterance and conversation context.
+  If the intent is new and not in the existing list, propose a suitable label.
+  
+  Existing Intents:
+  {existing_intents}
+  
+  Seed Examples:
+  {seed_examples}
+  
+  Conversation History:
+  {conversation_history}
+  
+  Current Utterance: "{utterance}"
+  
+  Output Format (JSON):
+  {{
+    "intent": "the_predicted_intent_label",
+    "confidence": 0.95,
+    "justification": "brief explanation of why this intent was chosen",
+    "paraphrases": [
+      "paraphrase 1 with same intent",
+      "paraphrase 2 with same intent", 
+      "paraphrase 3 with same intent",
+      "paraphrase 4 with same intent",
+      "paraphrase 5 with same intent"
+    ]
+  }}
+
+paraphrase_generation_prompt: |
+  Generate {num_paraphrases} diverse paraphrases for the following utterance while preserving the intent "{intent}".
+  
+  Original Utterance: "{utterance}"
+  Intent: {intent}
+  
+  Guidelines:
+  - Maintain the same intent and meaning
+  - Use different vocabulary and sentence structures
+  - Vary formality levels (formal, casual, colloquial)
+  - Include different ways to express the same request
+  - Ensure paraphrases are natural and realistic
+  
+  Output Format (JSON):
+  {{
+    "paraphrases": [
+      "paraphrase 1",
+      "paraphrase 2",
+      "paraphrase 3",
+      "paraphrase 4",
+      "paraphrase 5"
+    ]
+  }}
+
+intent_validation_prompt: |
+  Validate whether the predicted intent "{predicted_intent}" is appropriate for the utterance "{utterance}".
+  
+  Context:
+  - Existing intents: {existing_intents}
+  - Confidence threshold: {confidence_threshold}
+  
+  Consider:
+  1. Is the intent label semantically appropriate?
+  2. Is it consistent with existing intent categories?
+  3. Should this be a new intent category?
+  
+  Output Format (JSON):
+  {{
+    "is_valid": true/false,
+    "confidence": 0.95,
+    "reasoning": "explanation of validation decision",
+    "suggested_intent": "alternative intent if not valid, null otherwise"
+  }}
+
+few_shot_examples_prompt: |
+  Generate {num_examples} high-quality training examples for the intent "{intent}".
+  
+  Intent Description: {intent_description}
+  Existing Examples: {existing_examples}
+  
+  Guidelines:
+  - Create diverse, realistic utterances
+  - Cover different phrasings and contexts
+  - Include various user personas and scenarios
+  - Maintain consistent intent labeling
+  
+  Output Format (JSON):
+  {{
+    "examples": [
+      {{"utterance": "example 1", "intent": "{intent}"}},
+      {{"utterance": "example 2", "intent": "{intent}"}},
+      {{"utterance": "example 3", "intent": "{intent}"}}
+    ]
+  }}
+
+system_prompts:
+  classification: "You are a precise intent classification system. Always respond with valid JSON."
+  paraphrase: "You are a creative language model specialized in generating diverse paraphrases."
+  validation: "You are a quality assurance system for intent classification."
+  
+prompt_settings:
+  max_retries: 3
+  timeout_seconds: 30
+  temperature_fallback: 0.7  # If primary temperature fails
+  enable_prompt_caching: true

@@ -1,0 +1,50 @@
+training:
+  # Online Learning Parameters
+  online_learning_enabled: true
+  retrain_frequency: 100  # Retrain after N new samples
+  min_samples_for_retrain: 50
+  
+  # Buffer Management
+  buffer_strategy: "stratified"  # Options: "random", "stratified", "confidence_based"
+  buffer_update_frequency: 10
+  buffer_cleanup_threshold: 0.9  # Clean when buffer is 90% full
+  
+  # Quality Control
+  enable_quality_filters: true
+  confidence_filter_threshold: 0.6
+  semantic_similarity_filter: true
+  duplicate_detection: true
+  
+  # Model Training
+  optimizer: "adamw"
+  scheduler: "linear_warmup"
+  gradient_clipping: 1.0
+  mixed_precision: true
+  
+  # Evaluation
+  eval_frequency: 50  # Evaluate every N training steps
+  eval_metrics: ["accuracy", "f1_macro", "f1_weighted", "confidence_distribution"]
+  
+  # Checkpointing
+  save_frequency: 100
+  max_checkpoints: 5
+  checkpoint_metric: "f1_macro"
+  
+  # Logging
+  log_frequency: 10
+  log_predictions: true
+  log_confidence_distribution: true
+  
+experiment:
+  # Experiment Tracking
+  experiment_name: "adaptive_intent_classifier"
+  run_name: null  # Auto-generated if null
+  tags: ["intent_classification", "teacher_student", "online_learning"]
+  
+  # Reproducibility
+  seed: 42
+  deterministic: true
+  
+  # Resource Management
+  max_memory_usage: "8GB"
+  cleanup_frequency: 1000  # Clean up memory every N steps

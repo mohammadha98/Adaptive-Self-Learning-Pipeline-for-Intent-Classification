@@ -1,0 +1,30 @@
+{
+  "distilbert_ft": {
+    "accuracy": 0.6474025974025974,
+    "f1_macro": 0.64645662590349,
+    "f1_weighted": 0.64645662590349,
+    "teacher_invocation_rate": 0.0,
+    "cost_per_interaction": 0.0
+  },
+  "gpt4_zeroshot": {
+    "accuracy": 0.8558441558441559,
+    "f1_macro": 0.8560669566667495,
+    "f1_weighted": 0.8560669566667497,
+    "teacher_invocation_rate": 1.0,
+    "cost_per_interaction": 0.0019999999999998517
+  },
+  "simulated_midas": {
+    "accuracy": 0.8217532467532468,
+    "f1_macro": 0.8213723816481433,
+    "f1_weighted": 0.8213723816481432,
+    "teacher_invocation_rate": 0.9211038961038961,
+    "cost_per_interaction": 0.0018422077922076615
+  },
+  "adaptive_ours": {
+    "accuracy": 0.8678571428571429,
+    "f1_macro": 0.8676313299387538,
+    "f1_weighted": 0.8676313299387538,
+    "teacher_invocation_rate": 0.5678571428571428,
+    "cost_per_interaction": 0.0011357142857142326
+  }
+}

@@ -1,0 +1,101 @@
+
+## 5. METRICS TO TRACK
+
+Implement in `src/utils/metrics.py`:
+python
+def calculate_experiment_metrics(predictions, ground_truth, teacher_calls, costs):
+"""
+Calculate all metrics from the paper:
+- Accuracy
+- Macro F1-Score
+- Teacher Invocation Rate (TIR)
+- Cost-per-Interaction (CPI)
+"""
+return {
+'accuracy': accuracy_score(ground_truth, predictions),
+'macro_f1': f1_score(ground_truth, predictions, average='macro'),
+'tir': len(teacher_calls) / len(predictions),
+'cpi': calculate_cpi(teacher_calls, costs),
+'per_class_f1': f1_score(ground_truth, predictions, average=None)
+}
+
+## 6. VISUALIZATION
+
+Create in `experiments/visualize_results.py`:
+python
+def generate_comparison_plots(results, output_dir):
+"""
+Generate publication-quality plots:
+1. Accuracy vs TIR scatter plot (compare all methods)
+2. F1-Score per intent class heatmap
+3. Learning curve over time (accuracy vs # predictions)
+4. Cost analysis (CPI comparison bar chart)
+5. Confidence distribution histogram
+"""
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# TODO: Implement each plot
+pass
+
+## 7. EXECUTION COMMAND
+
+bash
+# Run k=1 experiment
+python experiments/run_banking77.py \
+--config experiments/configs/banking77_k1.yaml \
+--output results/banking77_k1 \
+--seed 42
+
+# Run k=5 experiment
+python experiments/run_banking77.py \
+--config experiments/configs/banking77_k5.yaml \
+--output results/banking77_k5 \
+--seed 42
+
+# Run ablation study (without experience replay)
+python experiments/run_banking77.py \
+--config experiments/configs/banking77_k5_no_replay.yaml \
+--output results/ablation/no_replay \
+--seed 42
+
+## 8. EXPECTED OUTPUT
+
+After running experiments, you should have:
+
+results/banking77_k1/
+├── metrics.json          # All numerical metrics
+├── predictions.csv       # Per-example predictions
+├── confusion_matrix.png
+├── learning_curve.png
+├── cost_analysis.png
+└── experiment_log.txt
+
+## 9. RESULTS TABLE (Expected Format)
+
+| Method            | Accuracy | Macro F1 | TIR   | CPI ($) |
+|-------------------|----------|----------|-------|---------|
+| **Ours (k=1)**    | 0.XX     | 0.XX     | 0.XX  | $0.XX   |
+| **Ours (k=5)**    | 0.XX     | 0.XX     | 0.XX  | $0.XX   |
+| DistilBERT-FT     | 0.XX     | 0.XX     | 0.00  | $0.00   |
+| GPT-4 Zero-Shot   | 0.XX     | 0.XX     | 1.00  | $X.XX   |
+| Simulated MIDAS   | 0.XX     | 0.XX     | 0.XX  | $0.XX   |
+
+## DELIVERABLES
+1. ✅ Working `experiments/run_banking77.py` script
+2. ✅ Configuration files for k=1 and k=5
+3. ✅ All baseline implementations
+4. ✅ Metrics calculation functions
+5. ✅ Visualization scripts
+6. ✅ Results saved in JSON and CSV formats
+7. ✅ Experiment logs with MLflow/W&B
+
+## SUCCESS CRITERIA
+- Experiments run without errors
+- Results are reproducible (same seed → same results)
+- Metrics match expected ranges (accuracy > 70% for k=5)
+- Visualization plots are generated correctly
+- All data is logged to experiment tracker
+
+Start with data preparation and work through each step systematically. Test each component before moving to the next!
+

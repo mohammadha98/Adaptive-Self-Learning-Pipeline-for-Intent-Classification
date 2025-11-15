@@ -1,0 +1,2 @@
+# This file ensures the checkpoints directory is tracked in version control
+# Model checkpoints and saved states will be stored here

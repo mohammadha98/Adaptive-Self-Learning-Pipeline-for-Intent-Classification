@@ -1,0 +1,79 @@
+# Banking77 Experiment Configuration - K=1 Shot
+experiment:
+  name: "banking77_adaptive_k1"
+  description: "Banking77 intent classification with 1-shot learning"
+  seed: 42
+  device: "auto"  # cuda/cpu/auto
+  num_runs: 5  # For statistical significance
+
+# Dataset configuration
+data:
+  dataset_name: "banking77"
+  k_shot: 1
+  test_split_ratio: 1.0  # Use full test set
+  validation_split_ratio: 0.1
+  stratified_sampling: true
+  
+# Student model configuration
+student:
+  model_name: "distilbert-base-uncased"
+  model_type: "transformer"
+  max_length: 128
+  batch_size: 16
+  learning_rate: 2e-5
+  num_epochs: 3
+  warmup_steps: 100
+  weight_decay: 0.01
+  dropout: 0.1
+  
+# Teacher model configuration  
+teacher:
+  model_name: "gpt-4"
+  model_type: "llm"
+  temperature: 0.3
+  max_tokens: 1024
+  num_paraphrases: 5
+  api_timeout: 30
+  max_retries: 3
+  
+# Confidence gating configuration
+gating:
+  confidence_threshold: 0.75  # τ from paper
+  use_entropy: true
+  use_max_prob: true
+  calibration_method: "temperature_scaling"
+  
+# Training configuration
+training:
+  buffer_batch_size: 50
+  experience_replay_ratio: 0.3
+  retrain_interval: 100  # Retrain every 100 predictions
+  max_buffer_size: 1000
+  gradient_accumulation_steps: 1
+  
+# Quality control configuration
+quality_control:
+  semantic_similarity_threshold: 0.7
+  confidence_threshold: 0.6
+  use_uncertainty_estimation: true
+  filter_low_quality: true
+  
+# Experiment tracking
+tracking:
+  enable_mlflow: true
+  enable_wandb: false
+  experiment_name: "banking77_k1"
+  log_frequency: 50
+  save_checkpoints: true
+  
+# Resource configuration
+resources:
+  max_memory_gb: 8
+  num_workers: 4
+  pin_memory: true
+  
+# Evaluation configuration
+evaluation:
+  metrics: ["accuracy", "f1_macro", "f1_weighted", "precision", "recall"]
+  compute_confusion_matrix: true
+  save_predictions: true
